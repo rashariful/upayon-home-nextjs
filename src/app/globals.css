@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ====================================
+   THEME CONFIGURATION (TAILWIND V4)
+======================================= */
+@theme {
+  /* HSL Function shorashori v4 dynamic parser-e pass kore dilam */
+  --color-background: hsl(40 33% 98%);
+  --color-foreground: hsl(25 30% 12%);
+
+  /* Card / UI */
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(25 30% 12%);
+
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(25 30% 12%);
+
+  /* Brand Primary (Orange #E4760D) */
+  --color-primary: hsl(28 90% 47%);
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  /* Secondary (Green #229C2D) */
+  --color-secondary: hsl(125 64% 37%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+
+  /* Neutral */
+  --color-muted: hsl(35 20% 95%);
+  --color-muted-foreground: hsl(25 10% 42%);
+
+  --color-accent: hsl(28 95% 95%);
+  --color-accent-foreground: hsl(28 90% 35%);
+
+  /* System */
+  --color-destructive: hsl(0 84% 55%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --color-border: hsl(30 15% 88%);
+  --color-input: hsl(30 15% 90%);
+  --color-ring: hsl(28 90% 47%);
+}
+
+/* ====================================
+   BASE STYLES
+======================================= */
+@layer base {
+  * {
+    /* Tailwind v4 default syntax dynamically variable variable banay */
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ====================================
+   CUSTOM UTILITIES
+======================================= */
+@layer utilities {
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(28 90% 47%), hsl(32 95% 58%));
+  }
+
+  .gradient-fresh {
+    background: linear-gradient(135deg, hsl(125 64% 37%), hsl(125 55% 48%));
+  }
+
+  .gradient-warm {
+    background: linear-gradient(135deg, hsl(28 95% 95%), hsl(35 50% 96%));
+  }
+
+  .gradient-flash {
+    background: linear-gradient(135deg, hsl(0 84% 55%), hsl(28 90% 47%));
+  }
+
+  .shadow-card {
+    box-shadow: 0 2px 12px -4px hsl(25 30% 12% / 0.08);
+  }
+
+  .shadow-hover {
+    box-shadow: 0 12px 32px -8px hsl(28 90% 47% / 0.25);
+  }
+
+  .shadow-soft {
+    box-shadow: 0 1px 3px hsl(25 30% 12% / 0.06);
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ====================================
+   BASE STYLES
+======================================= */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Body content block jeno display responsive center thake */
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* 🔥 PRO TIP: Tailwind v4 universal container fix */
+  .container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+}
